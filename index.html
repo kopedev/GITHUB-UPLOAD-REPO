@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2U9XJVvx6WUv1cLu0/zwqSfVwBPNw26xbJ8Fs9/25B0=' 'sha256-4Gm9s/atVLNykthcG0tHVzVU7yc7L1kdF2Lmtr/oKe4=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; manifest-src 'self'; frame-src 'self'; object-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#07071a">
-<title>KOPE GitHub Uploader</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zh/JRg2fvUPQSguEMh2V3+qWbyz+r+UXzyj+9AADgWI=' 'sha256-iU0QePaSrmhQ7z+KuPMVSD+2PnUVQSf2LVxnIoFcZeo=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; manifest-src 'self'; frame-src 'self'; object-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#05070f">
+<title>GitHub Upload Repo – Upload ZIP ke GitHub dari HP</title>
+<meta name="google-site-verification" content="p3Z6FdpZuaSTIoPWfixzeRTRob7q_3bmyVA25gfQFEw" />
+<meta name="description" content="Upload file ZIP ke repository GitHub dari HP, laptop, atau PC. Aplikasi tidak resmi, tidak berafiliasi dengan GitHub.">
+<link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/uploader.css"><link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-<header><div class="logo"><div class="lg">K</div><div><b>KOPE</b><small>GitHub Uploader</small></div></div><div class="hr"><span id="net" class="pill"></span></div></header>
+<svg style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol><symbol id="i-repo" viewBox="0 0 24 24"><path d="M3 5h6l2 3h10v11H3z"/></symbol><symbol id="i-zip" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol><symbol id="i-sec" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></symbol><symbol id="i-dev" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path d="M11 4a7 7 0 100 14 7 7 0 000-14M16 16l5 5"/></symbol><symbol id="i-stat" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol><symbol id="i-todo" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></symbol><symbol id="i-lint" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol><symbol id="i-health" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l4 2"/></symbol></svg>
+<header><div class="logo"><img class="lg" src="icons/icon-192.png" alt="Logo"><b>GitHub Upload Repo</b></div><div class="hr"><span id="net" class="pill"></span><button class="btn s" data-a="inst" id="bi" style="display:none">Pasang</button></div></header>
 <main>
 <section id="s-home" class="on"><div id="dh"></div><div class="adbox" data-ad hidden></div></section>
 <section id="s-repo">
@@ -34,7 +38,7 @@
 <label class="l"><input type="checkbox" id="strip" checked> Lepas folder pembungkus ZIP (jika ada)</label>
 <label class="l"><input type="checkbox" id="dr"> Mode MERGE: hapus juga di repo file yang saya buang</label>
 <label class="l"><input type="checkbox" id="sg" checked> Tanda tangani upload (menambah KOPE-SIGNATURE.json)</label>
-<label class="l">Pesan commit</label><input type="text" id="msg" value="Upload via KOPE GitHub Uploader">
+<label class="l">Pesan commit</label><input type="text" id="msg" value="Upload via GitHub Upload Repo">
 <button class="btn" data-a="plan" id="bp">Lihat preview perubahan</button></div>
 <div class="card" id="pg" style="display:none"><b id="pt">Menyiapkan…</b><div class="bar"><i id="pb"></i></div><button class="btn g" data-a="cancel" id="bcn">Batalkan (sebelum commit)</button></div>
 </section>
@@ -43,22 +47,22 @@
 <div class="card"><h2>Tanda tangan digital</h2><small>Sidik jari kunci perangkat ini</small><div class="fp" id="fp">…</div><button class="btn g" data-a="vsig">Verifikasi ZIP yang dimuat</button><p id="vr" role="status"></p></div>
 <div class="card"><h2>Pengaturan</h2><label class="l">Concurrency upload: <b id="cv">4</b></label><input type="range" id="cc" min="1" max="8" value="4" style="width:100%;margin-top:8px">
 <label class="l">Kunci otomatis (hapus token dari memori)</label><select id="ib"><option value="5">5 menit tidak aktif</option><option value="10">10 menit tidak aktif</option><option value="30">30 menit tidak aktif</option><option value="0">Nonaktif</option></select>
-<button class="btn g" data-a="inst" id="bi" style="display:none">Pasang aplikasi (PWA)</button>
+
 <button class="btn g" data-a="logout">Logout (hapus token dari memori)</button><button class="btn d" data-a="wipe">Hapus semua kredensial &amp; kunci</button></div>
 <div class="card"><h2>Catatan keamanan</h2><ul class="m"><li>Token dienkripsi AES-GCM (kunci non-extractable di IndexedDB), tidak pernah di URL, console, atau cache.</li><li>Token hanya dikirim ke api.github.com. Tidak ada server lain, tidak ada telemetri.</li><li>CSP tanpa inline script. Path ZIP divalidasi (anti ZIP Slip, folder .git ditolak). Batas 5000 file, 300 MB, 50 MB per file.</li><li>Isi ZIP tidak pernah dijalankan; preview memakai textContent.</li><li>Iklan (jika aktif) berjalan di frame sandbox terpisah: tidak bisa membaca token, penyimpanan, atau halaman ini, dan tidak ada iklan di layar Repo, Upload, dan Aman.</li><li>Risiko tersisa: XSS di origin yang sama, supply-chain dependency (JSZip 3.10.1, MIT, SRI dari cdnjs), dan token yang tersimpan di browser.</li></ul></div>
 </section>
 <section id="s-dev">
-<div class="card"><h2>Alat engineer</h2><input type="text" id="aq" placeholder="Cari di seluruh kode"><button class="btn" data-a="find">Cari</button>
-<div class="g2" style="margin-top:10px"><button class="btn g" data-a="stat">Statistik kode</button><button class="btn g" data-a="todo">TODO &amp; sisa debug</button><button class="btn g" data-a="lint">Cek JSON &amp; konflik</button><button class="btn g" data-a="health">Kesehatan proyek</button><button class="btn g" data-a="msg">Buat pesan commit</button><button class="btn g" data-a="log">Riwayat commit</button></div>
+<div class="card"><h2>Alat engineer</h2><input type="text" id="aq" placeholder="Cari di seluruh kode"><div class="tools"><button class="tool" data-a="find"><svg class="svi" aria-hidden="true"><use href="#i-find"/></svg>Cari</button><button class="tool" data-a="stat"><svg class="svi" aria-hidden="true"><use href="#i-stat"/></svg>Statistik kode</button><button class="tool" data-a="todo"><svg class="svi" aria-hidden="true"><use href="#i-todo"/></svg>TODO &amp; debug</button><button class="tool" data-a="lint"><svg class="svi" aria-hidden="true"><use href="#i-lint"/></svg>Cek JSON</button><button class="tool" data-a="health"><svg class="svi" aria-hidden="true"><use href="#i-health"/></svg>Kesehatan proyek</button><button class="tool" data-a="msg"><svg class="svi" aria-hidden="true"><use href="#i-msg"/></svg>Pesan commit</button><button class="tool" data-a="log"><svg class="svi" aria-hidden="true"><use href="#i-log"/></svg>Riwayat commit</button></div>
 <small>Edit file: ketuk nama file di tab ZIP.</small></div><div class="card" id="ao">Hasil muncul di sini.</div></section>
+<p class="about">GitHub Upload Repo adalah aplikasi tidak resmi, bukan buatan dan tidak berafiliasi dengan GitHub. Token hanya dikirim ke api.github.com.</p>
 </main>
-<nav id="nv"><button class="on" data-a="go" data-t="home"><i>⌂</i>Dasbor</button><button data-a="go" data-t="repo"><i>◈</i>Repo</button><button data-a="go" data-t="zip"><i>▤</i>ZIP</button><button data-a="go" data-t="up"><i>➤</i>Upload</button><button data-a="go" data-t="sec"><i>⛨</i>Aman</button><button data-a="go" data-t="dev"><i>⚙</i>Alat</button></nav>
+<nav id="nv"><button class="on" data-a="go" data-t="home"><svg class="svi" aria-hidden="true"><use href="#i-home"/></svg>Dasbor</button><button data-a="go" data-t="repo"><svg class="svi" aria-hidden="true"><use href="#i-repo"/></svg>Repo</button><button data-a="go" data-t="zip"><svg class="svi" aria-hidden="true"><use href="#i-zip"/></svg>ZIP</button><button data-a="go" data-t="up"><svg class="svi" aria-hidden="true"><use href="#i-up"/></svg>Upload</button><button data-a="go" data-t="sec"><svg class="svi" aria-hidden="true"><use href="#i-sec"/></svg>Aman</button><button data-a="go" data-t="dev"><svg class="svi" aria-hidden="true"><use href="#i-dev"/></svg>Alat</button></nav>
 <div id="mm"><div id="mb"></div></div><div id="ts"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>(async()=>{try{const r=await fetch('js/file.dat');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer()),d=b.slice(64);
-const k=await crypto.subtle.importKey('jwk',{"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"fshhHQ3oeV67LgN23__7TYuhzfZi11DNBmIPyWEfdPo","y":"OOPjY2jfod1A5KvGGBMUN0sVIhaOBK_sHGkrLWk7GUU"},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.bip=e});(async()=>{try{const r=await fetch('js/file.dat');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer()),d=b.slice(64);
+const k=await crypto.subtle.importKey('jwk',{"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"LbePPdiGJjA2UXQ8kOOx8RqsVdCKwNMUDdWRj61me9w","y":"f3tG_NMi57EKwjxnsXdgmSBNu2GsFPEGsVI5Nd2JUBA"},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
 if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b.slice(0,64),d))throw 0;
 const s=document.createElement('script');s.textContent=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.body.append(s)}
-catch{document.body.textContent='KOPE dihentikan: file aplikasi gagal dimuat atau tanda tangannya tidak cocok.'}})();</script>
+catch{document.body.textContent='Aplikasi dihentikan: file aplikasi gagal dimuat atau tanda tangannya tidak cocok.'}})();</script>
 </body>
 </html>
