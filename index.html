@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2U9XJVvx6WUv1cLu0/zwqSfVwBPNw26xbJ8Fs9/25B0=' 'sha256-4Gm9s/atVLNykthcG0tHVzVU7yc7L1kdF2Lmtr/oKe4=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com; manifest-src 'self'; frame-src 'self'; object-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#07071a">
+<title>KOPE GitHub Uploader</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/uploader.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<header><div class="logo"><div class="lg">K</div><div><b>KOPE</b><small>GitHub Uploader</small></div></div><div class="hr"><span id="net" class="pill"></span></div></header>
+<main>
+<section id="s-home" class="on"><div id="dh"></div><div class="adbox" data-ad hidden></div></section>
+<section id="s-repo">
+<div class="card" id="cn"></div>
+<div class="card" id="rc" style="display:none"><h2>Repository</h2><input type="text" id="rq" placeholder="Cari repository…" autocomplete="off"><div id="rl"></div></div>
+<div class="card" id="bc" style="display:none"><h2>Branch</h2><select id="bs"></select><input type="text" id="nb" placeholder="Nama branch baru (opsional)"><button class="btn g" data-a="nbr">Buat branch dari branch ini</button></div>
+</section>
+<section id="s-zip">
+<div class="card"><h2>ZIP Manager</h2><label class="btn" for="zf">Pilih file ZIP dari HP</label><input type="file" id="zf" accept=".zip,application/zip,application/x-zip-compressed" hidden><div id="zs" class="m" style="margin-top:10px">Belum ada ZIP. ZIP asli tidak diubah.</div></div>
+<div class="card" id="sc" style="display:none"></div>
+<div class="card" id="zc" style="display:none"><h2>Pilih file yang diunggah</h2><small>✓ = diunggah, ✕ = dibuang. Ketuk nama untuk preview teks.</small>
+<input type="text" id="fq" placeholder="Filter nama / ekstensi / folder (mis. .map atau node_modules/)"><div class="g2"><input type="number" id="fs" placeholder="Min ukuran (KB)"><select id="so"><option value="n">Urut nama</option><option value="s">Urut ukuran</option><option value="t">Urut tipe</option></select></div>
+<div><button class="btn s d" data-a="mark">Buang hasil filter</button><button class="btn s g" data-a="rest">Pulihkan hasil filter</button><button class="btn s g" data-a="restall">Batalkan semua</button><button class="btn s g" data-a="dedupe">Buang duplikat (hash)</button></div>
+<div id="zl" style="margin-top:8px"></div></div><div class="adbox" data-ad hidden></div>
+</section>
+<section id="s-up">
+<div class="card"><h2>Upload Manager</h2><div id="fe" class="m"></div>
+<label class="l">Folder tujuan (kosong = root repo)</label><input type="text" id="dest" placeholder="mis. docs/app" autocomplete="off">
+<label class="l">Mode</label><select id="md"><option value="merge">MERGE – file lama tetap, file baru ditambah/diperbarui</option><option value="replace">REPLACE – isi folder tujuan disamakan dengan ZIP</option></select>
+<label class="l"><input type="checkbox" id="strip" checked> Lepas folder pembungkus ZIP (jika ada)</label>
+<label class="l"><input type="checkbox" id="dr"> Mode MERGE: hapus juga di repo file yang saya buang</label>
+<label class="l"><input type="checkbox" id="sg" checked> Tanda tangani upload (menambah KOPE-SIGNATURE.json)</label>
+<label class="l">Pesan commit</label><input type="text" id="msg" value="Upload via KOPE GitHub Uploader">
+<button class="btn" data-a="plan" id="bp">Lihat preview perubahan</button></div>
+<div class="card" id="pg" style="display:none"><b id="pt">Menyiapkan…</b><div class="bar"><i id="pb"></i></div><button class="btn g" data-a="cancel" id="bcn">Batalkan (sebelum commit)</button></div>
+</section>
+<section id="s-sec">
+<div id="sx"></div>
+<div class="card"><h2>Tanda tangan digital</h2><small>Sidik jari kunci perangkat ini</small><div class="fp" id="fp">…</div><button class="btn g" data-a="vsig">Verifikasi ZIP yang dimuat</button><p id="vr" role="status"></p></div>
+<div class="card"><h2>Pengaturan</h2><label class="l">Concurrency upload: <b id="cv">4</b></label><input type="range" id="cc" min="1" max="8" value="4" style="width:100%;margin-top:8px">
+<label class="l">Kunci otomatis (hapus token dari memori)</label><select id="ib"><option value="5">5 menit tidak aktif</option><option value="10">10 menit tidak aktif</option><option value="30">30 menit tidak aktif</option><option value="0">Nonaktif</option></select>
+<button class="btn g" data-a="inst" id="bi" style="display:none">Pasang aplikasi (PWA)</button>
+<button class="btn g" data-a="logout">Logout (hapus token dari memori)</button><button class="btn d" data-a="wipe">Hapus semua kredensial &amp; kunci</button></div>
+<div class="card"><h2>Catatan keamanan</h2><ul class="m"><li>Token dienkripsi AES-GCM (kunci non-extractable di IndexedDB), tidak pernah di URL, console, atau cache.</li><li>Token hanya dikirim ke api.github.com. Tidak ada server lain, tidak ada telemetri.</li><li>CSP tanpa inline script. Path ZIP divalidasi (anti ZIP Slip, folder .git ditolak). Batas 5000 file, 300 MB, 50 MB per file.</li><li>Isi ZIP tidak pernah dijalankan; preview memakai textContent.</li><li>Iklan (jika aktif) berjalan di frame sandbox terpisah: tidak bisa membaca token, penyimpanan, atau halaman ini, dan tidak ada iklan di layar Repo, Upload, dan Aman.</li><li>Risiko tersisa: XSS di origin yang sama, supply-chain dependency (JSZip 3.10.1, MIT, SRI dari cdnjs), dan token yang tersimpan di browser.</li></ul></div>
+</section>
+<section id="s-dev">
+<div class="card"><h2>Alat engineer</h2><input type="text" id="aq" placeholder="Cari di seluruh kode"><button class="btn" data-a="find">Cari</button>
+<div class="g2" style="margin-top:10px"><button class="btn g" data-a="stat">Statistik kode</button><button class="btn g" data-a="todo">TODO &amp; sisa debug</button><button class="btn g" data-a="lint">Cek JSON &amp; konflik</button><button class="btn g" data-a="health">Kesehatan proyek</button><button class="btn g" data-a="msg">Buat pesan commit</button><button class="btn g" data-a="log">Riwayat commit</button></div>
+<small>Edit file: ketuk nama file di tab ZIP.</small></div><div class="card" id="ao">Hasil muncul di sini.</div></section>
+</main>
+<nav id="nv"><button class="on" data-a="go" data-t="home"><i>⌂</i>Dasbor</button><button data-a="go" data-t="repo"><i>◈</i>Repo</button><button data-a="go" data-t="zip"><i>▤</i>ZIP</button><button data-a="go" data-t="up"><i>➤</i>Upload</button><button data-a="go" data-t="sec"><i>⛨</i>Aman</button><button data-a="go" data-t="dev"><i>⚙</i>Alat</button></nav>
+<div id="mm"><div id="mb"></div></div><div id="ts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>(async()=>{try{const r=await fetch('js/file.dat');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer()),d=b.slice(64);
+const k=await crypto.subtle.importKey('jwk',{"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"fshhHQ3oeV67LgN23__7TYuhzfZi11DNBmIPyWEfdPo","y":"OOPjY2jfod1A5KvGGBMUN0sVIhaOBK_sHGkrLWk7GUU"},{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b.slice(0,64),d))throw 0;
+const s=document.createElement('script');s.textContent=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.body.append(s)}
+catch{document.body.textContent='KOPE dihentikan: file aplikasi gagal dimuat atau tanda tangannya tidak cocok.'}})();</script>
+</body>
+</html>
