@@ -1,0 +1,1 @@
+{"server":"https://tukangcolay.com","status":"BANNED","backend":{"login":"POST /api/colay","database":"ember_bocor","kode":"if (maling) { server.colay(maling).sampai(Infinity) }"}
