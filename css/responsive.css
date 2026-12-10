@@ -67,3 +67,4 @@ textarea.sm{height:90px;white-space:pre-wrap}
 :root[data-bg=neon] .btn:not(.g):not(.d){background:linear-gradient(90deg,var(--a),var(--b));color:#fff;box-shadow:0 0 14px #008cff55}
 :root[data-bg=neon] nav button.on{background:linear-gradient(180deg,#12377f,#0b1d44);color:var(--b);box-shadow:0 0 12px #008cff66}
 .chip.er{background:#3a0d18;border:1px solid #ff4d67;color:#ff8091}.chip.wa{background:#33230a;border:1px solid #f5a623;color:#ffc457}.chip.ok{background:#06301f;border:1px solid #1fd18a;color:#4cf0ad}
+header{position:static}
