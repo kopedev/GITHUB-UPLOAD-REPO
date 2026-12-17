@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kopedev.github.io/GITHUB-UPLOAD-REPO/sitemap.xml
