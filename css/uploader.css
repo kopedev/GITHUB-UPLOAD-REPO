@@ -7,3 +7,11 @@
 #mm{position:fixed;inset:0;background:#000a;z-index:9;display:none;align-items:flex-end;justify-content:center;}#mm.on{display:flex}
 #mb{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--bd);border-radius:26px 26px 0 0;padding:18px;}
 pre{white-space:pre-wrap;word-break:break-all;font:12px/1.4 ui-monospace,monospace;background:rgba(127,127,127,.15);padding:10px;border-radius:12px;max-height:50vh;overflow:auto}
+#tour{position:fixed;inset:0;z-index:800;background:#000d;display:flex;padding:16px;overflow:auto}
+#tour .card{margin:auto;max-width:440px;width:100%;text-align:center}
+#tour .tem{font-size:48px;line-height:1.2}
+#tour .dots{display:flex;gap:7px;justify-content:center;margin:16px 0}
+#tour .dots i{width:8px;height:8px;border-radius:50%;background:#94a3b866}
+#tour .dots i.on{background:var(--a);box-shadow:0 0 10px var(--a)}
+#tour .trow{display:flex;gap:8px}#tour .trow .btn{flex:1;margin-top:0}
+.tool.dg{color:var(--er)}a.tool{text-decoration:none}
